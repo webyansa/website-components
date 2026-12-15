@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import webyanLogo from "@/assets/webyan-logo.svg";
 import JSZip from "jszip";
 import { saveAs } from "file-saver";
+import { templateArchivePath } from "./template-archive.mjs";
 
 type PageLink = {
   name: string;
@@ -28,12 +29,12 @@ type Template = {
 const templates: Template[] = [
   {
     id: "deem-2",
-    name: "قالب ديم — الخيار الثاني «رسالة من ديم»",
-    description: "صفحة انتظار بطابع تحريري هادئ: رسالة واضحة ومساحات مريحة ولوحة بهوية ديم، بملفات HTML و CSS فقط",
+    name: "قالب ديم — الخيار الثاني «فصل جديد»",
+    description: "صفحة انتظار بأوراق متراكبة وغلاف بنفسجي ولمسات برتقالية وحركة هادئة؛ أحدث نسخة جاهزة للرفع بملفات HTML و CSS فقط",
     previewPath: "deem/index-2.html",
     folderPath: "deem",
     thumbnail: "deem/assets/favicon.png",
-    features: ["HTML و CSS فقط", "صفحة واحدة", "تصميم تحريري هادئ", "دعم RTL", "متجاوب"],
+    features: ["HTML و CSS فقط", "جاهز للرفع", "أوراق متحركة", "دعم RTL", "متجاوب"],
     pages: 1,
     isNew: true,
   },
@@ -614,7 +615,7 @@ const TemplateCard = ({ template }: { template: Template }) => {
       const manifestTemplates = ["sanad", "majales", "iskan", "saas", "tansiqiah", "award", "shattr", "raed", "deem", "deem-2"];
       if (manifestTemplates.includes(template.id)) {
         try {
-          const manifestResp = await fetch(`${import.meta.env.BASE_URL}${basePath}/manifest.json`);
+          const manifestResp = await fetch(`${import.meta.env.BASE_URL}${basePath}/manifest.json`, template.id.startsWith("deem") ? { cache: "no-store" } : undefined);
           if (manifestResp.ok) {
             templateFiles = await manifestResp.json();
           }
@@ -680,19 +681,23 @@ const TemplateCard = ({ template }: { template: Template }) => {
       }
 
       for (const file of templateFiles) {
+        const archivePath = templateArchivePath(template.id, file);
+        if (archivePath === null) continue;
         try {
-          const response = await fetch(`${import.meta.env.BASE_URL}${basePath}/${file}`);
+          const response = await fetch(`${import.meta.env.BASE_URL}${basePath}/${file}`, template.id.startsWith("deem") ? { cache: "no-store" } : undefined);
+          if (!response.ok && template.id.startsWith("deem")) throw new Error(`Missing template file: ${file}`);
           if (response.ok) {
             const isBinary = /\.(jpg|jpeg|png|gif|webp|ico|woff|woff2|ttf|otf|eot|mp4|mp3|pdf|zip)$/i.test(file);
             if (isBinary) {
               const blob = await response.blob();
-              zip.file(file, blob);
+              zip.file(archivePath, blob);
             } else {
               const content = await response.text();
-              zip.file(file, content);
+              zip.file(archivePath, content);
             }
           }
         } catch (err) {
+          if (template.id.startsWith("deem")) throw err;
           console.warn(`Could not fetch ${file}:`, err);
         }
       }
