@@ -28,12 +28,12 @@ type Template = {
 const templates: Template[] = [
   {
     id: "deem-2",
-    name: "قالب ديم — الخيار الثاني «شبكة الأثر»",
-    description: "خيار ثانٍ فاتح لصفحة «المنصة تحت الصيانة .. انتظرونا قريباً»: ديم في المركز والمنح تنطلق منها إلى مجالاتها التسعة فتضيء واحداً تلو الآخر، و HTML و CSS فقط",
+    name: "قالب ديم — الخيار الثاني «رسالة من ديم»",
+    description: "صفحة انتظار بطابع تحريري هادئ: رسالة واضحة ومساحات مريحة ولوحة بهوية ديم، بملفات HTML و CSS فقط",
     previewPath: "deem/index-2.html",
     folderPath: "deem",
     thumbnail: "deem/assets/favicon.png",
-    features: ["HTML و CSS فقط", "صفحة واحدة", "شبكة مجالات متحركة", "دعم RTL", "متجاوب"],
+    features: ["HTML و CSS فقط", "صفحة واحدة", "تصميم تحريري هادئ", "دعم RTL", "متجاوب"],
     pages: 1,
     isNew: true,
   },
