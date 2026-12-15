@@ -27,6 +27,17 @@ type Template = {
 
 const templates: Template[] = [
   {
+    id: "deem",
+    name: "قالب ديم — صفحة تحت الصيانة",
+    description: "صفحة واحدة فخمة لمنصة ديم «المنصة تحت الصيانة .. انتظرونا قريباً» بهوية ديم ومجلس الجمعيات الأهلية، بحركات مبهرة و HTML و CSS فقط",
+    previewPath: "deem/index.html",
+    folderPath: "deem",
+    thumbnail: "deem/assets/favicon.png",
+    features: ["HTML و CSS فقط", "صفحة واحدة", "حركات مبهرة", "دعم RTL", "متجاوب"],
+    pages: 1,
+    isNew: true,
+  },
+  {
     id: "tansiqiah",
     name: "قالب اللجنة التنسيقية — جمعيات تحفيظ القرآن",
     description: "قالب رسمي للجنة التنسيقية لجمعيات تحفيظ القرآن الكريم بالمملكة — التنسيق والتمثيل والحوكمة والمبادرات، بهوية أزرق مؤسسية، بدون تبرعات أو متجر",
@@ -589,7 +600,7 @@ const TemplateCard = ({ template }: { template: Template }) => {
       let templateFiles: string[] = [];
 
       // Templates that ship a manifest.json with the full file list
-      const manifestTemplates = ["sanad", "majales", "iskan", "saas", "tansiqiah", "award", "shattr", "raed"];
+      const manifestTemplates = ["sanad", "majales", "iskan", "saas", "tansiqiah", "award", "shattr", "raed", "deem"];
       if (manifestTemplates.includes(template.id)) {
         try {
           const manifestResp = await fetch(`${import.meta.env.BASE_URL}${basePath}/manifest.json`);
